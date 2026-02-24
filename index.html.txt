@@ -1,0 +1,75 @@
+Index.html
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For Mansi ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: black;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            color: #ff1a75;
+            font-size: 70px;
+            text-align: center;
+            animation: glow 1.5s infinite alternate;
+        }
+
+        h2 {
+            color: white;
+            font-size: 40px;
+            margin-top: 20px;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #ff1a75; }
+            to { text-shadow: 0 0 30px #ff66b2; }
+        }
+
+        .heart {
+            position: absolute;
+            color: red;
+            font-size: 20px;
+            animation: fall 5s linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh); opacity: 1; }
+            100% { transform: translateY(110vh); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>I LOVE YOU ❤️</h1>
+    <h2>Mansi 💕</h2>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        setInterval(createHeart, 300);
+    </script>
+
+</body>
+</html>
